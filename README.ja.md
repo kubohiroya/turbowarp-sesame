@@ -136,6 +136,19 @@ Candy House開発者ページから認証情報を取得し、`configure Direct 
 | `Sesame remote commands enabled?` | 遠隔操作flagの状態を返す                |
 | `last Sesame error`               | 直近の設定／通信エラーを返す            |
 
+## 状態のフィールド
+
+`Sesame status [FIELD]`のメニューには次のfieldがあります。メニューにはレポーターも入れられるので、プロジェクトで入力・計算したfield名も使えます。存在しないfieldは空値になり、文字列・数値・真偽値以外の値はJSON文字列で返ります。
+
+| field               | 内容                                                                                                              |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `CHSesame2Status`   | Candy House Web APIでの施錠状態。Bluetooth接続では`locked`、`unlocked`、`moved`（どちらの範囲でもない）のいずれか |
+| `batteryPercentage` | 電池残量（パーセント）                                                                                            |
+| `batteryVoltage`    | 電池電圧（ボルト）                                                                                                |
+| `position`          | 錠前の位置の生の値                                                                                                |
+| `timestamp`         | 読み取り時刻（Unix秒）                                                                                            |
+| `wm2State`          | WiFi Module 2の状態。Bluetooth接続では取得できず、空値になる                                                      |
+
 ## 重要な動作
 
 | 状況                         | 動作                                         |
