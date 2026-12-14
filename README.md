@@ -69,7 +69,7 @@ environment.
 For package consumers:
 
 ```bash
-pnpm add --save-exact @kubohiroya/turbowarp-sesame@0.6.1
+pnpm add --save-exact @kubohiroya/turbowarp-sesame@0.6.2
 ```
 
 ```text
