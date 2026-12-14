@@ -349,6 +349,19 @@ Reports the most recent configuration or API error without exposing credentials.
 
 <!-- END GENERATED BLOCKS -->
 
+## Status fields
+
+`Sesame status [FIELD]` offers these fields in its menu. The menu also accepts a reporter, so a field name typed or computed in the project works too. A field that does not exist reports an empty value, and a value that is not text, a number or a boolean is reported as a JSON string.
+
+| Field               | Meaning                                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `CHSesame2Status`   | Lock state as the Candy House Web API names it. Over Bluetooth: `locked`, `unlocked` or `moved` (between the two ranges) |
+| `batteryPercentage` | Battery level in percent                                                                                                 |
+| `batteryVoltage`    | Battery voltage in volts                                                                                                 |
+| `position`          | Raw lock position                                                                                                        |
+| `timestamp`         | Time of the reading in Unix seconds                                                                                      |
+| `wm2State`          | State of the WiFi Module 2. Not available over Bluetooth, where it reports an empty value                                |
+
 ## Important behavior
 
 | Situation                                    | Behavior                                                                                   |
