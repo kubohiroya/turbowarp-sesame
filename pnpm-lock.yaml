@@ -12,17 +12,17 @@ importers:
         specifier: ^9.39.5
         version: 9.39.5
       '@kubohiroya/sb3-toolchain':
-        specifier: ^0.33.4
-        version: 0.33.4(react@18.3.1)(supports-color@7.2.0)
+        specifier: ^0.35.3
+        version: 0.35.3(react@18.3.1)(supports-color@7.2.0)
       '@kubohiroya/turbowarp-extension-data-editor':
         specifier: ^0.11.5
         version: 0.11.5(react@18.3.1)
       '@kubohiroya/turbowarp-extension-manifest':
-        specifier: ^0.9.1
-        version: 0.9.1
+        specifier: ^0.10.2
+        version: 0.10.2
       '@kubohiroya/vite-plugin-turbowarp-extension':
-        specifier: ^0.12.0
-        version: 0.12.0(vite@8.2.2(@types/node@24.13.3)(esbuild@0.28.1)(yaml@2.9.1))
+        specifier: ^1.0.2
+        version: 1.0.2(vite@8.2.2(@types/node@24.13.3)(esbuild@0.28.1)(yaml@2.9.1))
       '@types/node':
         specifier: ^24.13.3
         version: 24.13.3
@@ -280,9 +280,9 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kubohiroya/sb3-toolchain@0.33.4':
-    resolution: {integrity: sha512-U0uBxgC2IYazg/yW5+07o01ipQnd6v8C7Qb4S0JoXDUl5arUNlvLmMfE905vSXXt+4nwztS44TPYLN+FoKWSjw==}
-    engines: {node: '>=24'}
+  '@kubohiroya/sb3-toolchain@0.35.3':
+    resolution: {integrity: sha512-ezf75597QJsVBM1Z/p91WXkepZLaqmQIe7pCUnbfn3UqjlYDtOT9A4JImwW4P/e5jTvF1Rh6XssdhqvKSVSkVQ==}
+    engines: {node: ^22.18.0 || >=24}
     hasBin: true
 
   '@kubohiroya/turbowarp-extension-data-editor@0.11.5':
@@ -297,29 +297,29 @@ packages:
       react-dom:
         optional: true
 
-  '@kubohiroya/turbowarp-extension-loader@0.18.1':
-    resolution: {integrity: sha512-xi6ijdZ3wwMoVVQ5MmanYTkt5Aenumm/uz1FXP/uzClvT/4FpDA4ATfmjvpebj3E39gXyuoqw77AV2xa8mo/RQ==}
-    engines: {node: '>=26'}
+  '@kubohiroya/turbowarp-extension-loader@0.19.2':
+    resolution: {integrity: sha512-SaoeVctcDGupCs73X46Q/vhZLVCMNt+GztX2JYMwr7XSaV17/RuTu+FwCFynBWWtibF8OggGuHzfY74zWUojnw==}
+    engines: {node: ^22.18.0 || >=24}
 
-  '@kubohiroya/turbowarp-extension-manifest@0.9.1':
-    resolution: {integrity: sha512-/RfNPvFGFskDPTIo1rzNCdfkNVp7XdyIPG0TGqRR09CHm5eonJPfDanDvNFQcsUIuPfnlUyVaYJXDUiqzpgHDA==}
-    engines: {node: '>=24'}
+  '@kubohiroya/turbowarp-extension-manifest@0.10.2':
+    resolution: {integrity: sha512-EnCeCZOUzMxSZQcWH1JTgDcvehRy5VtQ/GZYQfTZuSbMorwStfcb+26dMPUQSzSnWsSIAsOECUMZARAxFrQ+hg==}
+    engines: {node: ^22.18.0 || >=24}
 
-  '@kubohiroya/turbowarp-plus-editor-test@0.6.2':
-    resolution: {integrity: sha512-r2zxvroaMF+Pr/kLcn2XUWssoZ9I+fg1kjzOQTAtmnmMxuxqdWit/vrKP+g5ZXxsPBzMqHHMkoTptaG/S4prnQ==}
+  '@kubohiroya/turbowarp-plus-editor-test@0.6.4':
+    resolution: {integrity: sha512-i6rkgbIcYG1s0sktgPoD7fBZHZivQcSvG0+p13hmrqsnC+qNAkSo/0gnBvknBymboHZRJRTP4YpygOPq4ngEHw==}
 
-  '@kubohiroya/turbowarp-sb3-save-format@0.8.1':
-    resolution: {integrity: sha512-SfnIJ1+j//M9DAhCWTHdBsQuPrlW34X4ORxJ+NcHH1N5acK/dUlNIyFzNWzE9WlsJrE5x86UrLpgdFlaqEnUNA==}
-    engines: {node: '>=24'}
+  '@kubohiroya/turbowarp-sb3-save-format@0.8.6':
+    resolution: {integrity: sha512-K4cecvjcTS9wtEK/lfxw2oo95JIro63TPEox8pkaC2cNCuZOwCTyTEiXMA3wiQfoJ0hDGZAR0OMbYkV5cvwrPw==}
+    engines: {node: ^22.18.0 || >=24}
     peerDependencies:
       react: ^16.14.0 || ^17 || ^18 || ^19
     peerDependenciesMeta:
       react:
         optional: true
 
-  '@kubohiroya/vite-plugin-turbowarp-extension@0.12.0':
-    resolution: {integrity: sha512-N0coyfka5ACKxRpXRtaCeDS7AmiAxr0QkrSP8w7REB/4yqiFxiG2z0GePczCXYpKC+cvWP0+WgYJKp29NvUNCQ==}
-    engines: {node: '>=24'}
+  '@kubohiroya/vite-plugin-turbowarp-extension@1.0.2':
+    resolution: {integrity: sha512-c3AeEipcNXqu8lkESJnjHGBkvGmrpeUcDMb0Itwx4A0zA7ixibTwaVb8n6Mk+Kqdl+vbHwV6i/U34L2F0HTMhA==}
+    engines: {node: ^22.18.0 || >=24}
     peerDependencies:
       vite: '>=8.0.0'
 
@@ -1581,17 +1581,19 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@kubohiroya/sb3-toolchain@0.33.4(react@18.3.1)(supports-color@7.2.0)':
+  '@kubohiroya/sb3-toolchain@0.35.3(react@18.3.1)(supports-color@7.2.0)':
     dependencies:
-      '@kubohiroya/turbowarp-extension-manifest': 0.9.1
-      '@kubohiroya/turbowarp-plus-editor-test': 0.6.2
-      '@kubohiroya/turbowarp-sb3-save-format': 0.8.1(react@18.3.1)
+      '@kubohiroya/turbowarp-extension-loader': 0.19.2
+      '@kubohiroya/turbowarp-extension-manifest': 0.10.2
+      '@kubohiroya/turbowarp-plus-editor-test': 0.6.4
+      '@kubohiroya/turbowarp-sb3-save-format': 0.8.6(react@18.3.1)
       '@noble/hashes': 2.4.0
       fflate: 0.8.3
       music-metadata: 12.8.4(supports-color@7.2.0)
       playwright-core: 1.65.1
       rolldown: 1.3.4
       semver: 7.8.6
+      typescript: 5.9.3
       yaml: 2.9.1
     transitivePeerDependencies:
       - react
@@ -1609,20 +1611,20 @@ snapshots:
     optionalDependencies:
       react: 18.3.1
 
-  '@kubohiroya/turbowarp-extension-loader@0.18.1': {}
+  '@kubohiroya/turbowarp-extension-loader@0.19.2': {}
 
-  '@kubohiroya/turbowarp-extension-manifest@0.9.1': {}
+  '@kubohiroya/turbowarp-extension-manifest@0.10.2': {}
 
-  '@kubohiroya/turbowarp-plus-editor-test@0.6.2': {}
+  '@kubohiroya/turbowarp-plus-editor-test@0.6.4': {}
 
-  '@kubohiroya/turbowarp-sb3-save-format@0.8.1(react@18.3.1)':
+  '@kubohiroya/turbowarp-sb3-save-format@0.8.6(react@18.3.1)':
     dependencies:
-      '@kubohiroya/turbowarp-extension-loader': 0.18.1
+      '@kubohiroya/turbowarp-extension-loader': 0.19.2
       '@turbowarp/jszip': 3.12.0
     optionalDependencies:
       react: 18.3.1
 
-  '@kubohiroya/vite-plugin-turbowarp-extension@0.12.0(vite@8.2.2(@types/node@24.13.3)(esbuild@0.28.1)(yaml@2.9.1))':
+  '@kubohiroya/vite-plugin-turbowarp-extension@1.0.2(vite@8.2.2(@types/node@24.13.3)(esbuild@0.28.1)(yaml@2.9.1))':
     dependencies:
       acorn: 8.18.0
       magic-string: 1.4.5
