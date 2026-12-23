@@ -79,8 +79,58 @@
         outline-offset: 3px;
       }
     </style>
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://kubohiroya.github.io/turbowarp-sesame/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://kubohiroya.github.io/turbowarp-sesame/ja/"
+    />
+    <link rel="stylesheet" href="./assets/package-overview.css" />
   </head>
   <body>
+    <section
+      class="package-overview"
+      data-package-overview
+      aria-labelledby="overview-purpose"
+    >
+      <div class="overview-panel">
+        <p class="overview-name">Sesame</p>
+        <h2 class="overview-purpose" id="overview-purpose">
+          Read smart lock status.
+        </h2>
+        <div
+          class="overview-example"
+          role="img"
+          aria-label="Read device information from a Sesame lock. The sample asks a local relay for the battery level."
+        >
+          <span class="overview-value">Lock</span>
+          <span aria-hidden="true">→</span>
+          <span class="overview-value overview-result">Battery</span>
+        </div>
+      </div>
+    </section>
+    <div class="package-overview-guide">
+      <p>
+        Read device information from a Sesame lock. The sample asks a local
+        relay for the battery level.
+      </p>
+      <p>
+        <a
+          href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-sesame%2Fsamples%2Fread-device-status.sb3"
+          >Try in the editor</a
+        >
+        ·
+        <a
+          href="https://github.com/kubohiroya/turbowarp-sesame/blob/main/README.md"
+          >Usage and requirements</a
+        >
+      </p>
+    </div>
+
     <p lang="en" class="complete-block-reference-link">
       <a href="#extension-block-reference"
         >Complete block reference (18 blocks)</a
@@ -718,7 +768,7 @@
        page in a shadow root, so it cannot disturb the styles below. -->
     <script
       type="module"
-      src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"
+      src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"
     ></script>
     <section lang="ja" id="icon-update">
       <h2>アイコンの更新 (0.4.1)</h2>
