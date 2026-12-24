@@ -16,9 +16,9 @@ provider credentials out of TurboWarp projects.
 
 ## Minimal sample
 
-[Open in TurboWarp Editor](https://turbowarp.org/editor?project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-sesame%2Fsamples%2Fread-device-status.sb3) · [Download SB3](https://kubohiroya.github.io/turbowarp-sesame/samples/read-device-status.sb3)
+[Open in TurboWarp Plus Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-sesame%2Fsamples%2Fread-device-status.sb3) · [Download SB3](https://kubohiroya.github.io/turbowarp-sesame/samples/read-device-status.sb3)
 
-1. Open the sample, enable **Run without sandbox**, and allow the bundled extension. Green flag only resets local state.
+1. Open the demo and click the green flag. It only resets local state.
 2. Run your localhost relay, configure the provider there, then click **Configure**. Enter its loopback origin and device alias, then the eight-digit one-time pairing code. Never enter an API key. At the final prompt, press Enter with an empty answer to clear the entered code.
 3. Confirm **Relay paired = true**, then click **Read**. The sample reads batteryPercentage only; it contains no lock/unlock/toggle block.
 4. Click **Stop / Clear** to end the session and clear settings/results. Before saving or sharing, complete the empty-answer prompt and clear; reopening the original sample also restores blank input values.
