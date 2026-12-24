@@ -14,9 +14,9 @@ Candy House Sesameの状態確認と、明示的に有効化したbuildでの遠
 
 ## 最小サンプル
 
-[TurboWarp Editorで開く](https://turbowarp.org/editor?project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-sesame%2Fsamples%2Fread-device-status.sb3) · [SB3をダウンロード](https://kubohiroya.github.io/turbowarp-sesame/samples/read-device-status.sb3)
+[TurboWarp Plus Editorで開く](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-sesame%2Fsamples%2Fread-device-status.sb3) · [SB3をダウンロード](https://kubohiroya.github.io/turbowarp-sesame/samples/read-device-status.sb3)
 
-1. Editorで開き、**Run without sandbox**を選択して拡張を許可します。緑旗はローカル状態の初期化だけです。
+1. デモを開き、緑の旗を押します。緑旗はローカル状態の初期化だけです。
 2. localhost relayでproviderを設定して起動し、**Configure**をクリック。ループバックoriginと機器alias、8桁の一回限りのコードを入力します。API keyは入力しません。最後の確認では空欄のままEnterを押し、入力したコードを消します。
 3. **Relay paired = true**を確認して**Read**をクリック。batteryPercentageだけ取得します。施錠/解錠/toggleブロックは含みません。
 4. **Stop / Clear**で終了し設定・結果を消去。保存・共有前に空欄回答とClearを実行してください。元のサンプルを開き直すと入力は空に戻ります。
