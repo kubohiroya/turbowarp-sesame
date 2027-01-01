@@ -4,7 +4,7 @@
 // By: Hiroya Kubo
 // License: MPL-2.0
 // Unsandboxed: optional
-// Version: 0.6.3
+// Version: 0.6.4
 // Package: @kubohiroya/turbowarp-sesame
 // Repository: https://github.com/kubohiroya/turbowarp-sesame
 
