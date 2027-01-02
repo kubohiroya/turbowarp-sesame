@@ -69,7 +69,7 @@ environment.
 For package consumers:
 
 ```bash
-pnpm add --save-exact @kubohiroya/turbowarp-sesame@0.6.4
+pnpm add --save-exact @kubohiroya/turbowarp-sesame@0.6.5
 ```
 
 ```text
@@ -344,7 +344,7 @@ Reports the build-time safety flag for remote lock commands.
 
 ### `last Sesame error`
 
-Reports the most recent configuration or API error without exposing credentials.
+Reports the most recent configuration or API error without exposing credentials. In `try` of Named Functions, a block that fails goes to `if it fails` instead.
 
 | Property | Value       |
 | -------- | ----------- |

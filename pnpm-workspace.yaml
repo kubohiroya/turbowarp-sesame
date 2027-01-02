@@ -9,3 +9,4 @@ minimumReleaseAgeExclude:
   - "@kubohiroya/turbowarp-extension-loader@0.18.1"
   - "@kubohiroya/turbowarp-sb3-save-format@0.8.1"
   - "@kubohiroya/turbowarp-extension-tools@0.1.2"
+  - "@kubohiroya/turbowarp-runtime-adapter@0.8.4"

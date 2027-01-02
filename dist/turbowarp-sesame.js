@@ -4,13 +4,25 @@
 // By: Hiroya Kubo
 // License: MPL-2.0
 // Unsandboxed: optional
-// Version: 0.6.4
+// Version: 0.6.5
 // Package: @kubohiroya/turbowarp-sesame
 // Repository: https://github.com/kubohiroya/turbowarp-sesame
 
 (function (Scratch) {
   'use strict';
 
+//#region node_modules/.pnpm/@kubohiroya+turbowarp-runtime-adapter@0.8.4/node_modules/@kubohiroya/turbowarp-runtime-adapter/dist/ports.js
+var ERRORS_PORT = Symbol.for("@kubohiroya/turbowarp-named-functions/errors/v1");
+/**
+* Whether the `try` block of Named Functions 0.36.0 or later would catch an error of a block that this thread runs now.
+* An extension that keeps its failures for a block such as `last error` throws the error instead, or rejects its
+* promise, when this is true. Ask when the block fails: after a wait, the script can have left the `try`.
+*/
+function catchesErrors(runtime, thread) {
+	const port = runtime && Reflect.get(runtime, ERRORS_PORT);
+	return thread !== void 0 && port?.catches?.(thread) === true;
+}
+//#endregion
 //#region node_modules/.pnpm/@kubohiroya+turbowarp-extension-data-editor@0.13.8_react@18.3.1/node_modules/@kubohiroya/turbowarp-extension-data-editor/dist/fixed-input-schema.js
 var numberToken = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$/u;
 var invalidNumber = Object.freeze({
@@ -460,7 +472,7 @@ var block_definitions_default = {
 			"opcode": "lastError",
 			"blockType": "REPORTER",
 			"text": "last Sesame error",
-			"description": "Reports the most recent configuration or API error without exposing credentials.",
+			"description": "Reports the most recent configuration or API error without exposing credentials. In `try` of Named Functions, a block that fails goes to `if it fails` instead.",
 			"arguments": {}
 		}
 	],
@@ -1622,8 +1634,8 @@ var SesameExtension = class {
 		this.fixedEditorsDispose ?? (this.fixedEditorsDispose = registerFixedInputEditors(Scratch, Scratch.vm?.runtime, info.blocks));
 		return info;
 	}
-	configure(args) {
-		this.capture(() => {
+	configure(args, util) {
+		this.capture(util, () => {
 			const credentials = {
 				apiKey: Scratch.Cast.toString(args.API_KEY).trim(),
 				uuid: Scratch.Cast.toString(args.UUID).trim().toUpperCase(),
@@ -1636,8 +1648,8 @@ var SesameExtension = class {
 			};
 		});
 	}
-	configureRelay(args) {
-		this.capture(() => {
+	configureRelay(args, util) {
+		this.capture(util, () => {
 			requireUnsandboxedRelay();
 			const configuration = validateRelayConfiguration({
 				endpoint: Scratch.Cast.toString(args.ENDPOINT),
@@ -1649,8 +1661,8 @@ var SesameExtension = class {
 			};
 		});
 	}
-	async pairRelay(args) {
-		await this.captureAsync(async () => {
+	async pairRelay(args, util) {
+		await this.captureAsync(util, async () => {
 			if (this.connection?.mode !== "relay") throw new Error("Configure the local relay first.");
 			const session = await pairWithRelay(this.connection.configuration, Scratch.Cast.toString(args.CODE).trim());
 			this.connection = {
@@ -1660,8 +1672,8 @@ var SesameExtension = class {
 			};
 		}, void 0);
 	}
-	configureBluetooth(args) {
-		this.capture(() => {
+	configureBluetooth(args, util) {
+		this.capture(util, () => {
 			requireUnsandboxedBluetooth();
 			const keyholderUrl = validateKeyholderUrl(Scratch.Cast.toString(args.KEYHOLDER_URL));
 			const deviceAlias = Scratch.Cast.toString(args.DEVICE_ALIAS).trim();
@@ -1674,14 +1686,14 @@ var SesameExtension = class {
 			};
 		});
 	}
-	async openKeyholder() {
-		await this.captureAsync(async () => {
+	async openKeyholder(_args, util) {
+		await this.captureAsync(util, async () => {
 			const connection = this.requireBluetooth();
 			await this.keyholder(connection).ready();
 		}, void 0);
 	}
-	async pairBluetooth() {
-		await this.captureAsync(async () => {
+	async pairBluetooth(_args, util) {
+		await this.captureAsync(util, async () => {
 			const connection = this.requireBluetooth();
 			const paired = await this.keyholder(connection).pair();
 			this.connection = {
@@ -1691,8 +1703,8 @@ var SesameExtension = class {
 			};
 		}, void 0);
 	}
-	async connectBluetooth() {
-		await this.captureAsync(async () => {
+	async connectBluetooth(_args, util) {
+		await this.captureAsync(util, async () => {
 			const connection = this.requireBluetooth();
 			if (connection.transport?.isLoggedIn() === true) return;
 			const transport = new SesameBleTransport({
@@ -1741,14 +1753,14 @@ var SesameExtension = class {
 	commandsEnabled() {
 		return featureFlags.sesameCommands;
 	}
-	async getStatusField(args) {
-		return this.captureAsync(async () => {
+	async getStatusField(args, util) {
+		return this.captureAsync(util, async () => {
 			const value = (await this.transport().getStatus())[Scratch.Cast.toString(args.FIELD)];
 			return isScratchValue(value) ? value : value === void 0 ? "" : JSON.stringify(value);
 		}, "");
 	}
-	async getHistory(args) {
-		return this.captureAsync(async () => {
+	async getHistory(args, util) {
+		return this.captureAsync(util, async () => {
 			const page = boundedInteger(Scratch.Cast.toNumber(args.PAGE), 0, Number.MAX_SAFE_INTEGER);
 			const length = boundedInteger(Scratch.Cast.toNumber(args.LENGTH), 1, 50);
 			const transport = this.transport();
@@ -1758,8 +1770,8 @@ var SesameExtension = class {
 			return JSON.stringify(await getHistory(page, length));
 		}, "[]");
 	}
-	async sendCommand(args) {
-		await this.captureAsync(async () => {
+	async sendCommand(args, util) {
+		await this.captureAsync(util, async () => {
 			if (!featureFlags.sesameCommands) throw new Error("Remote lock commands are disabled in this build.");
 			const command = Scratch.Cast.toString(args.COMMAND);
 			if (!isSesameCommand(command)) throw new TypeError(`Unknown Sesame command: ${command}`);
@@ -1794,23 +1806,29 @@ var SesameExtension = class {
 		await transport?.close().catch(() => void 0);
 		keyholder?.dispose();
 	}
-	capture(action) {
+	capture(util, action) {
 		try {
 			action();
 			this.lastErrorMessage = "";
 		} catch (error) {
-			this.lastErrorMessage = normalizeError(error);
+			this.failed(util, error);
 		}
 	}
-	async captureAsync(action, fallback) {
+	async captureAsync(util, action, fallback) {
 		try {
 			const result = await action();
 			this.lastErrorMessage = "";
 			return result;
 		} catch (error) {
-			this.lastErrorMessage = normalizeError(error);
+			this.failed(util, error);
 			return fallback;
 		}
+	}
+	/** In the `try` of Named Functions the error goes there, and is not kept here. */
+	failed(util, error) {
+		const { vm } = Scratch;
+		if (catchesErrors(vm?.runtime, util?.thread)) throw error;
+		this.lastErrorMessage = normalizeError(error);
 	}
 	toScratchBlock(block) {
 		return {
