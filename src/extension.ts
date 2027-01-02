@@ -1,3 +1,4 @@
+import { catchesErrors } from "@kubohiroya/turbowarp-runtime-adapter/ports";
 import { registerFixedInputEditors } from "./fixed-input-editors.js";
 import { featureFlags } from "../config/feature-flags.js";
 import definitions from "./block-definitions.json";
@@ -49,6 +50,8 @@ interface MenuDefinition {
 
 const blockDefinitions = definitions.blocks as readonly BlockDefinition[];
 const menuDefinitions = definitions.menus as Record<string, MenuDefinition>;
+
+type Util = { thread?: object };
 
 export class SesameExtension implements TurboWarpExtension {
   private fixedEditorsDispose: (() => void) | undefined;
@@ -102,12 +105,15 @@ export class SesameExtension implements TurboWarpExtension {
     return info;
   }
 
-  public configure(args: {
-    API_KEY: unknown;
-    UUID: unknown;
-    SECRET_KEY: unknown;
-  }): void {
-    this.capture(() => {
+  public configure(
+    args: {
+      API_KEY: unknown;
+      UUID: unknown;
+      SECRET_KEY: unknown;
+    },
+    util?: Util,
+  ): void {
+    this.capture(util, () => {
       const credentials = {
         apiKey: Scratch.Cast.toString(args.API_KEY).trim(),
         uuid: Scratch.Cast.toString(args.UUID).trim().toUpperCase(),
@@ -119,11 +125,14 @@ export class SesameExtension implements TurboWarpExtension {
     });
   }
 
-  public configureRelay(args: {
-    ENDPOINT: unknown;
-    DEVICE_ALIAS: unknown;
-  }): void {
-    this.capture(() => {
+  public configureRelay(
+    args: {
+      ENDPOINT: unknown;
+      DEVICE_ALIAS: unknown;
+    },
+    util?: Util,
+  ): void {
+    this.capture(util, () => {
       requireUnsandboxedRelay();
       const configuration = validateRelayConfiguration({
         endpoint: Scratch.Cast.toString(args.ENDPOINT),
@@ -133,28 +142,35 @@ export class SesameExtension implements TurboWarpExtension {
     });
   }
 
-  public async pairRelay(args: { CODE: unknown }): Promise<void> {
-    await this.captureAsync(async () => {
-      if (this.connection?.mode !== "relay") {
-        throw new Error("Configure the local relay first.");
-      }
-      const session = await pairWithRelay(
-        this.connection.configuration,
-        Scratch.Cast.toString(args.CODE).trim(),
-      );
-      this.connection = {
-        mode: "relay",
-        configuration: this.connection.configuration,
-        session,
-      };
-    }, undefined);
+  public async pairRelay(args: { CODE: unknown }, util?: Util): Promise<void> {
+    await this.captureAsync(
+      util,
+      async () => {
+        if (this.connection?.mode !== "relay") {
+          throw new Error("Configure the local relay first.");
+        }
+        const session = await pairWithRelay(
+          this.connection.configuration,
+          Scratch.Cast.toString(args.CODE).trim(),
+        );
+        this.connection = {
+          mode: "relay",
+          configuration: this.connection.configuration,
+          session,
+        };
+      },
+      undefined,
+    );
   }
 
-  public configureBluetooth(args: {
-    KEYHOLDER_URL: unknown;
-    DEVICE_ALIAS: unknown;
-  }): void {
-    this.capture(() => {
+  public configureBluetooth(
+    args: {
+      KEYHOLDER_URL: unknown;
+      DEVICE_ALIAS: unknown;
+    },
+    util?: Util,
+  ): void {
+    this.capture(util, () => {
       requireUnsandboxedBluetooth();
       const keyholderUrl = validateKeyholderUrl(
         Scratch.Cast.toString(args.KEYHOLDER_URL),
@@ -168,49 +184,61 @@ export class SesameExtension implements TurboWarpExtension {
     });
   }
 
-  public async openKeyholder(): Promise<void> {
-    await this.captureAsync(async () => {
-      const connection = this.requireBluetooth();
-      await this.keyholder(connection).ready();
-    }, undefined);
+  public async openKeyholder(_args?: unknown, util?: Util): Promise<void> {
+    await this.captureAsync(
+      util,
+      async () => {
+        const connection = this.requireBluetooth();
+        await this.keyholder(connection).ready();
+      },
+      undefined,
+    );
   }
 
-  public async pairBluetooth(): Promise<void> {
-    await this.captureAsync(async () => {
-      const connection = this.requireBluetooth();
-      const keyholder = this.keyholder(connection);
-      const paired = await keyholder.pair();
-      this.connection = {
-        ...connection,
-        deviceAlias: paired.deviceName,
-        ...(paired.uuid === undefined ? {} : { deviceUuid: paired.uuid }),
-      };
-    }, undefined);
+  public async pairBluetooth(_args?: unknown, util?: Util): Promise<void> {
+    await this.captureAsync(
+      util,
+      async () => {
+        const connection = this.requireBluetooth();
+        const keyholder = this.keyholder(connection);
+        const paired = await keyholder.pair();
+        this.connection = {
+          ...connection,
+          deviceAlias: paired.deviceName,
+          ...(paired.uuid === undefined ? {} : { deviceUuid: paired.uuid }),
+        };
+      },
+      undefined,
+    );
   }
 
-  public async connectBluetooth(): Promise<void> {
-    await this.captureAsync(async () => {
-      const connection = this.requireBluetooth();
-      if (connection.transport?.isLoggedIn() === true) return;
-      // Opened before anything awaits, so the chooser still sees the gesture
-      // that started this block.
-      const channel = await requestSesameChannel(connection.deviceUuid);
-      const transport = new SesameBleTransport({
-        channel,
-        keyholder: this.keyholder(connection),
-        deviceName: connection.deviceAlias,
-      });
-      transport.onStatusChange(() => {
-        this.stateChanged = true;
-      });
-      try {
-        await transport.connect();
-      } catch (error) {
-        await transport.close();
-        throw error;
-      }
-      this.connection = { ...connection, transport };
-    }, undefined);
+  public async connectBluetooth(_args?: unknown, util?: Util): Promise<void> {
+    await this.captureAsync(
+      util,
+      async () => {
+        const connection = this.requireBluetooth();
+        if (connection.transport?.isLoggedIn() === true) return;
+        // Opened before anything awaits, so the chooser still sees the gesture
+        // that started this block.
+        const channel = await requestSesameChannel(connection.deviceUuid);
+        const transport = new SesameBleTransport({
+          channel,
+          keyholder: this.keyholder(connection),
+          deviceName: connection.deviceAlias,
+        });
+        transport.onStatusChange(() => {
+          this.stateChanged = true;
+        });
+        try {
+          await transport.connect();
+        } catch (error) {
+          await transport.close();
+          throw error;
+        }
+        this.connection = { ...connection, transport };
+      },
+      undefined,
+    );
   }
 
   public bluetoothConnected(): boolean {
@@ -257,62 +285,87 @@ export class SesameExtension implements TurboWarpExtension {
     return featureFlags.sesameCommands;
   }
 
-  public async getStatusField(args: {
-    FIELD: unknown;
-  }): Promise<string | number | boolean> {
-    return this.captureAsync(async () => {
-      const status = await this.transport().getStatus();
-      const field = Scratch.Cast.toString(args.FIELD);
-      const value = status[field];
-      return isScratchValue(value)
-        ? value
-        : value === undefined
-          ? ""
-          : JSON.stringify(value);
-    }, "");
+  public async getStatusField(
+    args: {
+      FIELD: unknown;
+    },
+    util?: Util,
+  ): Promise<string | number | boolean> {
+    return this.captureAsync(
+      util,
+      async () => {
+        const status = await this.transport().getStatus();
+        const field = Scratch.Cast.toString(args.FIELD);
+        const value = status[field];
+        return isScratchValue(value)
+          ? value
+          : value === undefined
+            ? ""
+            : JSON.stringify(value);
+      },
+      "",
+    );
   }
 
-  public async getHistory(args: {
-    PAGE: unknown;
-    LENGTH: unknown;
-  }): Promise<string> {
-    return this.captureAsync(async () => {
-      const page = boundedInteger(
-        Scratch.Cast.toNumber(args.PAGE),
-        0,
-        Number.MAX_SAFE_INTEGER,
-      );
-      const length = boundedInteger(Scratch.Cast.toNumber(args.LENGTH), 1, 50);
-      const transport = this.transport();
-      requireCapability(
-        transport,
-        "history",
-        "This connection cannot read paginated history.",
-      );
-      const getHistory = transport.getHistory?.bind(transport);
-      if (getHistory === undefined) {
-        throw new Error("This connection cannot read paginated history.");
-      }
-      return JSON.stringify(await getHistory(page, length));
-    }, "[]");
+  public async getHistory(
+    args: {
+      PAGE: unknown;
+      LENGTH: unknown;
+    },
+    util?: Util,
+  ): Promise<string> {
+    return this.captureAsync(
+      util,
+      async () => {
+        const page = boundedInteger(
+          Scratch.Cast.toNumber(args.PAGE),
+          0,
+          Number.MAX_SAFE_INTEGER,
+        );
+        const length = boundedInteger(
+          Scratch.Cast.toNumber(args.LENGTH),
+          1,
+          50,
+        );
+        const transport = this.transport();
+        requireCapability(
+          transport,
+          "history",
+          "This connection cannot read paginated history.",
+        );
+        const getHistory = transport.getHistory?.bind(transport);
+        if (getHistory === undefined) {
+          throw new Error("This connection cannot read paginated history.");
+        }
+        return JSON.stringify(await getHistory(page, length));
+      },
+      "[]",
+    );
   }
 
-  public async sendCommand(args: {
-    COMMAND: unknown;
-    HISTORY: unknown;
-  }): Promise<void> {
-    await this.captureAsync(async () => {
-      if (!featureFlags.sesameCommands) {
-        throw new Error("Remote lock commands are disabled in this build.");
-      }
-      const command = Scratch.Cast.toString(args.COMMAND);
-      if (!isSesameCommand(command))
-        throw new TypeError(`Unknown Sesame command: ${command}`);
-      await this.transport().sendCommand(
-        command,
-        Scratch.Cast.toString(args.HISTORY),
-      );
-    }, undefined);
+  public async sendCommand(
+    args: {
+      COMMAND: unknown;
+      HISTORY: unknown;
+    },
+    util?: Util,
+  ): Promise<void> {
+    await this.captureAsync(
+      util,
+      async () => {
+        if (!featureFlags.sesameCommands) {
+          throw new Error("Remote lock commands are disabled in this build.");
+        }
+        const command = Scratch.Cast.toString(args.COMMAND);
+        if (!isSesameCommand(command))
+          throw new TypeError(`Unknown Sesame command: ${command}`);
+        await this.transport().sendCommand(
+          command,
+          Scratch.Cast.toString(args.HISTORY),
+        );
+      },
+      undefined,
+    );
   }
 
   public lastError(): string {
@@ -371,16 +424,17 @@ export class SesameExtension implements TurboWarpExtension {
     keyholder?.dispose();
   }
 
-  private capture(action: () => void): void {
+  private capture(util: Util | undefined, action: () => void): void {
     try {
       action();
       this.lastErrorMessage = "";
     } catch (error) {
-      this.lastErrorMessage = normalizeError(error);
+      this.failed(util, error);
     }
   }
 
   private async captureAsync<T>(
+    util: Util | undefined,
     action: () => Promise<T>,
     fallback: T,
   ): Promise<T> {
@@ -389,9 +443,16 @@ export class SesameExtension implements TurboWarpExtension {
       this.lastErrorMessage = "";
       return result;
     } catch (error) {
-      this.lastErrorMessage = normalizeError(error);
+      this.failed(util, error);
       return fallback;
     }
+  }
+
+  /** In the `try` of Named Functions the error goes there, and is not kept here. */
+  private failed(util: Util | undefined, error: unknown): void {
+    const { vm } = Scratch as unknown as { vm?: { runtime?: object } };
+    if (catchesErrors(vm?.runtime, util?.thread)) throw error;
+    this.lastErrorMessage = normalizeError(error);
   }
 
   private toScratchBlock(block: BlockDefinition): Record<string, unknown> {

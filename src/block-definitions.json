@@ -185,7 +185,7 @@
       "opcode": "lastError",
       "blockType": "REPORTER",
       "text": "last Sesame error",
-      "description": "Reports the most recent configuration or API error without exposing credentials.",
+      "description": "Reports the most recent configuration or API error without exposing credentials. In `try` of Named Functions, a block that fails goes to `if it fails` instead.",
       "arguments": {}
     }
   ],

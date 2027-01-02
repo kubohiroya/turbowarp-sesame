@@ -321,4 +321,29 @@ describe("Bluetooth mode", () => {
     expect(extension.connectionMode()).toBe("not configured");
     expect(extension.bluetoothConnected()).toBe(false);
   });
+
+  it("leaves an error to the try of Named Functions", async () => {
+    const util = { thread: {} };
+    const port = Symbol.for("@kubohiroya/turbowarp-named-functions/errors/v1");
+    Object.assign(Scratch, {
+      vm: {
+        runtime: {
+          [port]: { catches: (thread: object) => thread === util.thread },
+        },
+      },
+    });
+    const extension = new SesameExtension();
+    expect(() =>
+      extension.configure({ ...credentials, UUID: "x" }, util),
+    ).toThrow();
+    await expect(extension.openKeyholder({}, util)).rejects.toThrow(
+      "Configure Bluetooth",
+    );
+    await expect(
+      extension.getStatusField({ FIELD: "x" }, util),
+    ).rejects.toThrow("Configure");
+    expect(extension.lastError()).toBe("");
+    await expect(extension.getStatusField({ FIELD: "x" })).resolves.toBe("");
+    expect(extension.lastError()).toContain("Configure");
+  });
 });
